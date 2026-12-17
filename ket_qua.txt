@@ -1,0 +1,39 @@
+Số mẫu train: 105 | test: 45 | đặc trưng: 4
+
+=== ĐỘ CHÍNH XÁC TRÊN TẬP KIỂM TRA ===
+k-NN (viết từ đầu, k=5): 0.978
+k-NN (sklearn,    k=5): 0.978
+MLP  (16, 8)          : 0.956
+
+=== k-NN: MA TRẬN NHẦM LẪN (hàng = thực tế, cột = dự đoán) ===
+[[15  0  0]
+ [ 0 15  0]
+ [ 0  1 14]]
+              precision    recall  f1-score   support
+
+      setosa      1.000     1.000     1.000        15
+  versicolor      0.938     1.000     0.968        15
+   virginica      1.000     0.933     0.966        15
+
+    accuracy                          0.978        45
+   macro avg      0.979     0.978     0.978        45
+weighted avg      0.979     0.978     0.978        45
+
+
+=== MLP: MA TRẬN NHẦM LẪN (hàng = thực tế, cột = dự đoán) ===
+[[15  0  0]
+ [ 0 15  0]
+ [ 0  2 13]]
+              precision    recall  f1-score   support
+
+      setosa      1.000     1.000     1.000        15
+  versicolor      0.882     1.000     0.938        15
+   virginica      1.000     0.867     0.929        15
+
+    accuracy                          0.956        45
+   macro avg      0.961     0.956     0.955        45
+weighted avg      0.961     0.956     0.955        45
+
+=== KIỂM TRA CHÉO 5 PHẦN (trên toàn bộ 150 mẫu) ===
+k-NN (k=5)   0.960 ± 0.025
+MLP (16, 8)  0.967 ± 0.030
